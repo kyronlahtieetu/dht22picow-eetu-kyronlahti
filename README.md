@@ -1,2 +1,4 @@
 # dht22picow-eetu-kyronlahti
-DHT22 Pico W ohjaus HTTP -palvelimen kautta
+#02.12.2026
+
+DHT22 Pico W etäohjaus HTTP -palvelimen kautta
