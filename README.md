@@ -1,4 +1,4 @@
 # dht22picow-eetu-kyronlahti
-#02.12.2026
+#07.12.2026
 
-DHT22 Pico W etäohjaus HTTP -palvelimen kautta
+DHT22 Pico W ja FoCar etäohjaus HTTP -palvelimen kautta
