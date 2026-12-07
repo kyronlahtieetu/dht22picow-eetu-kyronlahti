@@ -1,13 +1,14 @@
 # Eetu Kyrönlahti
-# 02.12.2026
-# 5. Harjoitus: Pico W:n etäohjaus
+# 07.12.2026
+# 6. Harjoitus: FoCarin etäohjaus
 
+# Lisätään tarvittavat moduulit ja tiedostot
 import machine
 import time
 import network
 import dht
 import socket
-from focar import led
+import focar
 
 from umqtt.simple import MQTTClient
 from hktiedot import SSID, PASSWORD, OPISKELIJATUNNUS
@@ -51,7 +52,7 @@ server.listen(5)
 print("HTTP palvelin päällä")
 
 
-# Luodaan HTTP-palvelin ja arvojen mittaus sekä lähetys ledin kanssa
+# Luodaan HTTP-palvelin, arvojen mittaus sekä lähetys ledin kanssa ja focarin liikkumisfunktiot
 while True:
     conn, addr = server.accept()
     request = conn.recv(1024).decode()
@@ -82,12 +83,29 @@ while True:
         # Katkaistaan MQTT yhteys
         client.disconnect()
 
+    # Focarin ajo funktiot
+    if "GET /eteenpain" in request:
+        focar.eteenpain()
+
+    if "GET /taaksepain" in request:
+        focar.taaksepain()
+
+    if "GET /vasemmalle" in request:
+        focar.vasemmalle()
+
+    if "GET /oikealle" in request:
+        focar.oikealle()
+
     html = """
 <html>
   <body>
     <h1>Pico W</h1>
     <p>IP address: """ + ip + """</p>
     <p><a href="/lahetatiedot"><button>Laheta tiedot</button></a></p>
+    <p><a href="/eteenpain"><button>Eteenpain</button></a></p>
+    <p><a href="/taaksepain"><button>Taaksepain</button></a></p>
+    <p><a href="/vasemmalle"><button>Vasemmalle</button></a></p>
+    <p><a href="/oikealle"><button>Oikealle</button></a></p>
   </body>
 </html>
 """
